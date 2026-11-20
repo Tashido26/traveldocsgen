@@ -873,3 +873,130 @@ textarea:focus {
 .nrc-card-copy-btn:hover {
     background: #E0F2FE;
 }
+
+/* Compact 2-Line Mobile List View for Myanmar NRC Lookup Directory (<= 680px) */
+@media (max-width: 680px) {
+    .nrc-lookup-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+
+    .nrc-lookup-select-group,
+    .nrc-lookup-search-group {
+        flex: 1 1 auto;
+        width: 100%;
+    }
+
+    .nrc-lookup-count {
+        height: 34px;
+        justify-content: center;
+        width: 100%;
+    }
+
+    #nrcLookupPanel .nrc-table-scroll {
+        max-height: 520px;
+        border: 1px solid var(--border-color, #E2E8F0) !important;
+        border-radius: 10px;
+        background: var(--surface, #FFFFFF);
+        overflow-x: hidden;
+    }
+
+    #nrcLookupPanel .nrc-list-table,
+    #nrcLookupPanel .nrc-list-table tbody {
+        display: block;
+        width: 100%;
+    }
+
+    #nrcLookupPanel .nrc-list-table thead {
+        display: none;
+    }
+
+    #nrcLookupPanel .nrc-list-row {
+        display: grid !important;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        align-items: center;
+        column-gap: 8px;
+        row-gap: 3px;
+        padding: 9px 11px !important;
+        margin: 0 !important;
+        background: transparent;
+        border: none !important;
+        border-bottom: 1px solid var(--line, #F1F5F9) !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    #nrcLookupPanel .nrc-list-row:last-child {
+        border-bottom: none !important;
+    }
+
+    #nrcLookupPanel .nrc-list-row td {
+        padding: 0 !important;
+        border: none !important;
+        background: transparent !important;
+        min-height: 0 !important;
+        height: auto !important;
+        display: block;
+    }
+
+    #nrcLookupPanel .nrc-list-row .nrc-col-idx,
+    #nrcLookupPanel .nrc-list-row .nrc-col-state {
+        display: none !important;
+    }
+
+    #nrcLookupPanel .nrc-list-row td:nth-child(2) {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    #nrcLookupPanel .nrc-list-code {
+        font-size: 0.78rem;
+        padding: 2px 7px;
+    }
+
+    #nrcLookupPanel .nrc-list-row .nrc-col-mmcode {
+        grid-column: 2;
+        grid-row: 1;
+        font-size: 0.78rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    #nrcLookupPanel .nrc-list-row .nrc-col-mmname {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    #nrcLookupPanel .nrc-col-mmname strong {
+        font-size: 0.84rem;
+    }
+
+    #nrcLookupPanel .nrc-list-row .nrc-col-enname {
+        grid-column: 2;
+        grid-row: 2;
+        font-size: 0.74rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    #nrcLookupPanel .nrc-list-row td:nth-child(7) {
+        grid-column: 3;
+        grid-row: 1 / span 2;
+        align-self: center;
+        text-align: right;
+    }
+
+    #nrcLookupPanel .nrc-card-copy-btn {
+        background: #F0F9FF;
+        border: 1px solid #BAE6FD;
+        padding: 5px 10px;
+        min-height: 32px;
+        border-radius: 7px;
+        font-size: 0.75rem;
+    }
+}
