@@ -4,6 +4,7 @@
  */
 
 import { showToast } from './utils.js';
+import { initNrcLookupService } from './nrc-data.js';
 import {
     renderAgodaHotelHtml,
     downloadAgodaPdf,
@@ -1539,7 +1540,10 @@ window.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    window.showToast = showToast;
+
     initDatepickers();
     initAgodaHotelFeature();
     initAirAsiaFeature();
+    initNrcLookupService();
 });

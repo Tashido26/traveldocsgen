@@ -155,6 +155,59 @@
             </div>
         </section>
 
+        <!-- FEATURE 3: MYANMAR NRC DIRECTORY & LOOKUP -->
+        <section class="service-panel" id="nrcLookupPanel">
+            <div class="service-panel-header">
+                <span class="service-panel-icon" style="background: rgba(2, 132, 199, 0.12); color: #0284C7;">
+                    <i class="fa-solid fa-address-card"></i>
+                </span>
+                <div>
+                    <h2>Myanmar NRC Lookup &amp; Directory</h2>
+                    <p class="service-panel-desc">ပြည်နယ်/တိုင်း အလိုက် မြို့နယ်ကုဒ်၊ မြန်မာ/အင်္ဂလိပ် အမည်များနှင့် မှတ်ပုံတင် Format များကို လွယ်ကူစွာ ကြည့်ရှုရှာဖွေနိုင်ပါသည်</p>
+                </div>
+            </div>
+
+            <div class="nrc-lookup-toolbar">
+                <div class="form-group nrc-lookup-select-group">
+                    <label for="nrcLookupStateSelect">State / Region (တိုင်းဒေသကြီး / ပြည်နယ်)</label>
+                    <select id="nrcLookupStateSelect" class="form-select">
+                        <option value="1" selected>1/ Kachin State (ကချင်ပြည်နယ်)</option>
+                        <option value="2">2/ Kayah State (ကယားပြည်နယ်)</option>
+                        <option value="3">3/ Kayin State (ကရင်ပြည်နယ်)</option>
+                        <option value="4">4/ Chin State (ချင်းပြည်နယ်)</option>
+                        <option value="5">5/ Sagaing Region (စစ်ကိုင်းတိုင်း)</option>
+                        <option value="6">6/ Tanintharyi Region (တနင်္သာရီတိုင်း)</option>
+                        <option value="7">7/ Bago Region (ပဲခူးတိုင်း)</option>
+                        <option value="8">8/ Magway Region (မကွေးတိုင်း)</option>
+                        <option value="9">9/ Mandalay Region (မန္တလေးတိုင်း)</option>
+                        <option value="10">10/ Mon State (မွန်ပြည်နယ်)</option>
+                        <option value="11">11/ Rakhine State (ရခိုင်ပြည်နယ်)</option>
+                        <option value="12">12/ Yangon Region (ရန်ကုန်တိုင်း)</option>
+                        <option value="13">13/ Shan State (ရှမ်းပြည်နယ်)</option>
+                        <option value="14">14/ Ayeyarwady Region (ဧရာဝတီတိုင်း)</option>
+                        <option value="9*">9*/ Naypyitaw (နေပြည်တော်)</option>
+                        <option value="all">All States &amp; Regions (အားလုံး)</option>
+                    </select>
+                </div>
+
+                <div class="form-group nrc-lookup-search-group">
+                    <label for="nrcLookupSearchInput">Search Township (မြို့နယ် ရှာဖွေရန် - မြန်မာ သို့မဟုတ် English)</label>
+                    <div class="input-with-clear">
+                        <input type="text" id="nrcLookupSearchInput" placeholder="ဥပမာ ထားဝယ်, မြိတ်, ဗန်းမော် သို့မဟုတ် BAMANA, MAMANA, HTAWANA..." autocomplete="off">
+                        <button type="button" class="input-clear-btn" id="nrcLookupClearBtn" title="Clear search" aria-label="Clear search" style="display:none;">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="nrc-lookup-count" id="nrcLookupCountBadge">
+                    31 မြို့နယ်
+                </div>
+            </div>
+
+            <div id="nrcLookupResultsContainer" class="nrc-results-list-wrap"></div>
+        </section>
+
     </main>
 
     <!-- AGODA HOTEL BOOKING MODAL -->

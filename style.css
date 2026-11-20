@@ -685,3 +685,191 @@ textarea:focus {
         margin-top: 10px !important;
     }
 }
+
+/* Clear (X) button inside search input */
+.input-with-clear {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.input-with-clear > input {
+    width: 100%;
+    padding-right: 2.25rem !important;
+}
+
+.input-with-clear > .input-clear-btn {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    min-height: 24px;
+    padding: 0;
+    border: none;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.08);
+    color: var(--apple-secondary-label, #64748B);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    cursor: pointer;
+    z-index: 2;
+    box-shadow: none;
+    transition: background-color 140ms ease, color 140ms ease;
+}
+
+.input-with-clear > .input-clear-btn:hover {
+    background: rgba(2, 132, 199, 0.16);
+    color: #0284C7;
+}
+
+.input-with-clear > .input-clear-btn[hidden] {
+    display: none !important;
+}
+
+/* ----- Myanmar NRC Lookup & Directory Panel ----- */
+.nrc-lookup-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 1rem;
+    align-items: flex-end;
+}
+
+.nrc-lookup-select-group {
+    margin-bottom: 0 !important;
+    flex: 1 1 260px;
+}
+
+.nrc-lookup-search-group {
+    margin-bottom: 0 !important;
+    flex: 2 1 300px;
+}
+
+.nrc-lookup-count {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #0284C7;
+    background: #F0F9FF;
+    border: 1px solid #BAE6FD;
+    padding: 0 14px;
+    border-radius: 8px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+}
+
+.nrc-table-scroll {
+    max-height: 360px;
+    overflow-y: auto;
+    border: 1px solid var(--border-color, #e2e8f0);
+    border-radius: 10px;
+    background: var(--surface, #ffffff);
+}
+
+.nrc-list-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+}
+
+.nrc-list-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--surface-2, #f8fafc);
+    color: var(--text-secondary, #475569);
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 9px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color, #e2e8f0);
+}
+
+.nrc-list-row {
+    cursor: pointer;
+    border-bottom: 1px solid var(--line, #f1f5f9);
+    transition: background-color 0.12s ease;
+}
+
+.nrc-list-row:last-child {
+    border-bottom: none;
+}
+
+.nrc-list-row:hover {
+    background: #F0F9FF;
+}
+
+.nrc-list-row td {
+    padding: 7px 12px;
+    vertical-align: middle;
+}
+
+.nrc-col-idx {
+    text-align: center;
+    color: var(--text-faint, #94a3b8);
+    font-size: 0.78rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.nrc-list-code {
+    font-family: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
+    font-weight: 800;
+    font-size: 0.84rem;
+    color: #0284C7;
+    background: #F0F9FF;
+    border: 1px solid #BAE6FD;
+    padding: 2px 8px;
+    border-radius: 5px;
+    display: inline-block;
+}
+
+.nrc-col-mmcode {
+    font-size: 0.84rem;
+    color: var(--text-secondary, #475569);
+    font-weight: 600;
+}
+
+.nrc-col-mmname strong {
+    font-size: 0.9rem;
+    color: var(--text, #0f172a);
+    font-weight: 700;
+}
+
+.nrc-col-enname {
+    font-size: 0.8rem;
+    color: var(--text-secondary, #64748b);
+}
+
+.nrc-col-state {
+    font-size: 0.78rem;
+    color: var(--text-secondary, #64748b);
+    font-weight: 600;
+}
+
+.nrc-card-copy-btn {
+    border: none;
+    background: transparent;
+    color: #0284C7;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    border-radius: 5px;
+    transition: background 0.14s ease;
+}
+
+.nrc-card-copy-btn:hover {
+    background: #E0F2FE;
+}
