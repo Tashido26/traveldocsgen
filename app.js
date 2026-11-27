@@ -32,7 +32,8 @@ import {
     parseItinerarySchedule,
     formatPassengerName,
     generateRandomSeat,
-    scanEticketWithGemini
+    scanEticketWithGemini,
+    detectWrongDocTypeForEticket
 } from './airasia-converter.js';
 
 // --- DATE HELPER & PAIRED DATEPICKER LOGIC ---
@@ -180,6 +181,10 @@ function initAgodaHotelFeature() {
                     showToast('Scanning hotel voucher with Gemini AI...', 'info');
                     parsedData = await scanHotelWithGemini(file);
                 } catch (aiErr) {
+                    if (aiErr?.code === 'WRONG_DOC_TYPE') {
+                        showToast(aiErr.message, 'error');
+                        return;
+                    }
                     console.warn('[Hotel Gemini OCR] Falling back to local parser:', aiErr);
                     if (isPdf) {
                         showToast('Gemini AI unavailable — falling back to local PDF parser...', 'warning');
@@ -222,6 +227,10 @@ function initAgodaHotelFeature() {
             const viaLabel = parsedData._scannedBy === 'gemini' ? ' (Gemini AI)' : '';
             showToast(`Voucher extracted successfully${viaLabel}: ${hotelName}`, 'success');
         } catch (err) {
+            if (err?.code === 'WRONG_DOC_TYPE') {
+                showToast(err.message, 'error');
+                return;
+            }
             console.error('Hotel voucher parsing error:', err);
             showToast(`Hotel scan failed: ${err.message}`, 'error');
         }
@@ -1370,6 +1379,10 @@ function initAirAsiaFeature() {
                     showToast('Scanning itinerary with Gemini AI...', 'info');
                     parsedData = await scanEticketWithGemini(file);
                 } catch (aiErr) {
+                    if (aiErr?.code === 'WRONG_DOC_TYPE') {
+                        showToast(aiErr.message, 'error');
+                        return;
+                    }
                     console.warn('[E-Ticket Gemini OCR] Falling back to local parser:', aiErr);
                     showToast('Gemini AI unavailable — falling back to local parser...', 'warning');
                 }
@@ -1417,6 +1430,11 @@ function initAirAsiaFeature() {
                 } else {
                     showToast('Extracting itinerary from PDF...', 'info');
                     const rawText = await extractTextFromPdf(file);
+                    const wrongDocMsg = typeof detectWrongDocTypeForEticket === 'function' ? detectWrongDocTypeForEticket(rawText) : '';
+                    if (wrongDocMsg) {
+                        showToast(wrongDocMsg, 'error');
+                        return;
+                    }
                     if (!rawText || rawText.trim().length < 30) {
                         showToast('Could not extract text from PDF (it might be a scanned image). Opening form for manual review.', 'warning');
                     }
