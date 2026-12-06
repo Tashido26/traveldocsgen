@@ -33,7 +33,8 @@ import {
     formatPassengerName,
     generateRandomSeat,
     scanEticketWithGemini,
-    detectWrongDocTypeForEticket
+    detectWrongDocTypeForEticket,
+    buildPassengerTicketData
 } from './airasia-converter.js';
 
 // --- DATE HELPER & PAIRED DATEPICKER LOGIC ---
@@ -600,6 +601,7 @@ function initAirAsiaFeature() {
     const modal = document.getElementById('airAsiaModal');
     const closeBtn = document.getElementById('airAsiaModalCloseBtn');
     const cancelBtn = document.getElementById('airAsiaCancelBtn');
+    const splitPdfBtn = document.getElementById('airAsiaSplitPdfBtn');
     const downloadPdfBtn = document.getElementById('airAsiaDownloadPdfBtn');
     const previewContainer = document.getElementById('airAsiaPreviewContainer');
     const airlineSelect = document.getElementById('aa_airline_select');
@@ -652,9 +654,15 @@ function initAirAsiaFeature() {
                 </div>
                 <div class="airasia-form-row">
                     <div class="airasia-form-group">
+                        <label style="font-size:10.5px;">Passenger PNR(s)</label>
+                        <input type="text" class="aa_pax_pnr_input" value="${escapeAaHtml(p.pnr || '')}" data-sector-pnrs="${escapeAaHtml(JSON.stringify(Array.isArray(p.sectorPnrs) ? p.sectorPnrs : []))}" placeholder="e.g. ID5N8Z / EYDGRF" style="text-transform:uppercase;">
+                    </div>
+                    <div class="airasia-form-group">
                         <label style="font-size:10.5px;">E-Ticket No.</label>
                         <input type="text" class="aa_pax_ticket_input" value="${escapeAaHtml(p.eticket || p.eTicketNo || '')}" placeholder="e.g. 2172350542658">
                     </div>
+                </div>
+                <div class="airasia-form-row">
                     <div class="airasia-form-group">
                         <label style="font-size:10.5px;">Passport No.</label>
                         <input type="text" class="aa_pax_passport_input" value="${escapeAaHtml(p.passport || '')}" placeholder="e.g. MJ432310" style="text-transform:uppercase;">
@@ -706,11 +714,15 @@ function initAirAsiaFeature() {
         rows.forEach(r => {
             const name = (r.querySelector('.aa_pax_name_input')?.value || '').trim().toUpperCase();
             const type = r.querySelector('.aa_pax_type_input')?.value || 'Adult';
+            const pnrInput = r.querySelector('.aa_pax_pnr_input');
+            const pnr = (pnrInput?.value || '').trim().toUpperCase();
+            let sectorPnrs = [];
+            try { sectorPnrs = JSON.parse(pnrInput?.dataset?.sectorPnrs || '[]'); } catch {}
             const eticket = (r.querySelector('.aa_pax_ticket_input')?.value || '').trim();
             const passport = (r.querySelector('.aa_pax_passport_input')?.value || '').trim().toUpperCase();
             const expiry = (r.querySelector('.aa_pax_expiry_input')?.value || '').trim();
             if (name) {
-                list.push({ name, type, eticket, passport, expiry });
+                list.push({ name, type, pnr, sectorPnrs, eticket, eTicketNo: eticket, passport, expiry });
             }
         });
         return list.length > 0 ? list : [{ name: '', type: 'Adult', eticket: '', passport: '', expiry: '' }];
@@ -1299,6 +1311,10 @@ function initAirAsiaFeature() {
         if (!previewContainer) return;
         try {
             const currentData = collectFormData();
+            if (splitPdfBtn) {
+                const validPaxCount = (currentData.passengers || []).filter(p => p && p.name).length;
+                splitPdfBtn.style.display = validPaxCount > 1 ? '' : 'none';
+            }
             previewContainer.innerHTML = renderAirAsiaTicketHtml(currentData);
         } catch (err) {
             console.error('Preview update error:', err);
@@ -1525,6 +1541,38 @@ function initAirAsiaFeature() {
     cancelBtn?.addEventListener('click', () => modal.classList.remove('show'));
 
     let isAirAsiaDownloading = false;
+    splitPdfBtn?.addEventListener('click', async () => {
+        if (isAirAsiaDownloading) return;
+        const data = collectFormData();
+        const validPax = (data.passengers || []).filter(p => p && p.name);
+        if (validPax.length < 2) {
+            showToast('At least 2 passengers are needed to split PDFs.', 'warning');
+            return;
+        }
+        isAirAsiaDownloading = true;
+        try {
+            splitPdfBtn.disabled = true;
+            splitPdfBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Splitting PDFs...';
+            for (let i = 0; i < validPax.length; i++) {
+                const paxData = typeof buildPassengerTicketData === 'function'
+                    ? buildPassengerTicketData(data, i)
+                    : { ...data, passengers: [validPax[i]], passengerName: validPax[i].name };
+                await downloadAirAsiaPdf(paxData);
+                if (i < validPax.length - 1) {
+                    await new Promise(r => setTimeout(r, 350));
+                }
+            }
+            showToast(`Downloaded ${validPax.length} separate passenger PDFs!`, 'success');
+        } catch (err) {
+            console.error('Split PDF error:', err);
+            showToast(`Could not split PDFs: ${err.message}`, 'error');
+        } finally {
+            isAirAsiaDownloading = false;
+            splitPdfBtn.disabled = false;
+            splitPdfBtn.innerHTML = '<i class="fa-solid fa-users"></i> Split PDF (Per Pax)';
+        }
+    });
+
     downloadPdfBtn?.addEventListener('click', async () => {
         if (isAirAsiaDownloading) return;
         const paxName = (document.querySelector('.aa_pax_name_input')?.value || '').trim();
