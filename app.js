@@ -1048,15 +1048,15 @@ function initAirAsiaFeature() {
         } else if (selectedAirline === 'AirAsia') {
             currentFlights.forEach(f => {
                 if (!f.airlineName || /vietjet|thai|singapore|scoot|eva|china|vietnam|cathay|hong kong|hk express/i.test(f.airlineName)) f.airlineName = 'AirAsia Berhad';
-                if (!f.flightNo || /^(VJ|TG|SQ|TR|BR|CI|MU|VN|CX|HX|UO)/i.test(f.flightNo)) f.flightNo = 'AK';
+                if (!f.flightNo || /^(VJ|TG|SQ|TR|BR|CA|CI|MU|VN|CX|HX|UO)/i.test(f.flightNo)) f.flightNo = 'AK';
             });
             renderFlightRows(currentFlights);
         } else if (selectedAirline === 'China Airlines') {
             currentFlights.forEach(f => {
-                if (!f.airlineName || /airasia|vietjet|thai|singapore|scoot|eva|china eastern|vietnam|cathay|hong kong|hk express/i.test(f.airlineName)) {
+                if (!f.airlineName || /airasia|vietjet|thai|singapore|scoot|eva|air china|china eastern|vietnam|cathay|hong kong|hk express/i.test(f.airlineName)) {
                     f.airlineName = 'CHINA AIRLINES LTD.';
                 }
-                if (!f.flightNo || /^(AK|VJ|TG|SQ|TR|BR|MU|VN|CX|HX|UO)/i.test(f.flightNo)) {
+                if (!f.flightNo || /^(AK|VJ|TG|SQ|TR|BR|CA|MU|VN|CX|HX|UO)/i.test(f.flightNo)) {
                     f.flightNo = 'CI 834';
                 }
             });
@@ -1066,12 +1066,28 @@ function initAirAsiaFeature() {
             if (firstPax && firstPax.value.trim() && typeof formatPassengerName === 'function') {
                 firstPax.value = formatPassengerName(firstPax.value);
             }
+        } else if (selectedAirline === 'Air China') {
+            currentFlights.forEach(f => {
+                if (!f.airlineName || /airasia|vietjet|thai|singapore|scoot|eva|china airlines|china eastern|vietnam|cathay|hong kong|hk express/i.test(f.airlineName)) {
+                    f.airlineName = 'Air China';
+                }
+                if (!f.flightNo || /^(AK|FD|QZ|D7|XJ|Z2|VJ|VZ|TG|SQ|TR|BR|CI|MU|VN|CX|HX|UO)/i.test(f.flightNo)) {
+                    f.flightNo = 'CA905';
+                }
+                if (!f.flightClass) f.flightClass = 'Economy';
+            });
+            renderFlightRows(currentFlights);
+            const container = document.getElementById('aa_passengers_list');
+            const firstPax = container?.querySelector('.aa_pax_name_input');
+            if (firstPax && firstPax.value.trim() && typeof formatPassengerName === 'function') {
+                firstPax.value = formatPassengerName(firstPax.value);
+            }
         } else if (selectedAirline === 'China Eastern') {
             currentFlights.forEach(f => {
-                if (!f.airlineName || /airasia|vietjet|thai|singapore|scoot|eva|china airlines/i.test(f.airlineName)) {
+                if (!f.airlineName || /airasia|vietjet|thai|singapore|scoot|eva|air china|china airlines/i.test(f.airlineName)) {
                     f.airlineName = 'China Eastern Airlines';
                 }
-                if (!f.flightNo || /^(AK|VJ|TG|SQ|TR|BR|CI)/i.test(f.flightNo)) {
+                if (!f.flightNo || /^(AK|VJ|TG|SQ|TR|BR|CA|CI)/i.test(f.flightNo)) {
                     f.flightNo = 'MU 562';
                 }
                 if (!f.aircraft) f.aircraft = 'Airbus A350-900';
@@ -1193,6 +1209,9 @@ function initAirAsiaFeature() {
         } else if (selectedA === 'VietJet Air') {
             defaultAirlineName = 'VietJet Air';
             defaultFlightNo = 'VJ';
+        } else if (selectedA === 'Air China') {
+            defaultAirlineName = 'Air China';
+            defaultFlightNo = 'CA905';
         } else if (selectedA === 'China Airlines') {
             defaultAirlineName = 'CHINA AIRLINES LTD.';
             defaultFlightNo = 'CI 834';
@@ -1221,8 +1240,9 @@ function initAirAsiaFeature() {
             if (targetAirline === 'Singapore Airlines' && !/singapore/i.test(an)) return /airasia|vietjet|thai|scoot|eva|china|vietnam|cathay|hong kong|hk express/i.test(an);
             if (targetAirline === 'EVA Air' && !/eva/i.test(an)) return /airasia|vietjet|thai|singapore|scoot|china|vietnam|cathay|hong kong|hk express/i.test(an);
             if (targetAirline === 'Scoot' && !/scoot/i.test(an)) return /airasia|vietjet|thai|singapore|eva|china|vietnam|cathay|hong kong|hk express/i.test(an);
-            if (targetAirline === 'China Airlines' && !/china airlines/i.test(an)) return /airasia|vietjet|thai|singapore|scoot|eva|china eastern|vietnam|cathay|hong kong|hk express/i.test(an);
-            if (targetAirline === 'China Eastern' && !/china eastern/i.test(an)) return /airasia|vietjet|thai|singapore|scoot|eva|china airlines|vietnam|cathay|hong kong|hk express/i.test(an);
+            if (targetAirline === 'Air China' && !/air\s*china/i.test(an)) return /airasia|vietjet|thai|singapore|scoot|eva|china airlines|china eastern|vietnam|cathay|hong kong|hk express/i.test(an);
+            if (targetAirline === 'China Airlines' && !/china airlines/i.test(an)) return /airasia|vietjet|thai|singapore|scoot|eva|air china|china eastern|vietnam|cathay|hong kong|hk express/i.test(an);
+            if (targetAirline === 'China Eastern' && !/china eastern/i.test(an)) return /airasia|vietjet|thai|singapore|scoot|eva|air china|china airlines|vietnam|cathay|hong kong|hk express/i.test(an);
             if (targetAirline === 'Vietnam Airlines' && !/vietnam/i.test(an)) return /airasia|vietjet|thai|singapore|scoot|eva|china|cathay|hong kong|hk express/i.test(an);
             if (targetAirline === 'Cathay Pacific' && !/cathay/i.test(an)) return /airasia|vietjet|thai|singapore|scoot|eva|china|vietnam|hong kong|hk express/i.test(an);
             if (targetAirline === 'Hong Kong Airlines' && !/hong kong airlines/i.test(an)) return /airasia|vietjet|thai|singapore|scoot|eva|china|vietnam|cathay|hk express/i.test(an);
@@ -1232,18 +1252,19 @@ function initAirAsiaFeature() {
 
         const isMismatchedFlightNo = (fn, targetAirline) => {
             if (!fn) return true;
-            if (targetAirline === 'AirAsia' && !/^(AK|FD|QZ|D7|XJ|Z2)/i.test(fn)) return /^(VJ|VZ|TG|SQ|TR|BR|CI|MU|VN|CX|HX|UO)/i.test(fn);
-            if (targetAirline === 'VietJet Air' && !/^(VJ|VZ)/i.test(fn)) return /^(AK|FD|QZ|D7|XJ|Z2|TG|SQ|TR|BR|CI|MU|VN|CX|HX|UO)/i.test(fn);
-            if (targetAirline === 'Thai Airways' && !/^TG/i.test(fn)) return /^(AK|FD|QZ|D7|XJ|Z2|VJ|VZ|SQ|TR|BR|CI|MU|VN|CX|HX|UO)/i.test(fn);
-            if (targetAirline === 'Singapore Airlines' && !/^SQ/i.test(fn)) return /^(AK|FD|QZ|D7|XJ|Z2|VJ|VZ|TG|TR|BR|CI|MU|VN|CX|HX|UO)/i.test(fn);
-            if (targetAirline === 'EVA Air' && !/^BR/i.test(fn)) return /^(AK|FD|QZ|D7|XJ|Z2|VJ|VZ|TG|SQ|TR|CI|MU|VN|CX|HX|UO)/i.test(fn);
-            if (targetAirline === 'Scoot' && !/^TR/i.test(fn)) return /^(AK|FD|QZ|D7|XJ|Z2|VJ|VZ|TG|SQ|BR|CI|MU|VN|CX|HX|UO)/i.test(fn);
-            if (targetAirline === 'China Airlines' && !/^CI/i.test(fn)) return /^(AK|FD|QZ|D7|XJ|Z2|VJ|VZ|TG|SQ|TR|BR|MU|VN|CX|HX|UO)/i.test(fn);
-            if (targetAirline === 'China Eastern' && !/^MU/i.test(fn)) return /^(AK|FD|QZ|D7|XJ|Z2|VJ|VZ|TG|SQ|TR|BR|CI|VN|CX|HX|UO)/i.test(fn);
-            if (targetAirline === 'Vietnam Airlines' && !/^VN/i.test(fn)) return /^(AK|FD|QZ|D7|XJ|Z2|VJ|VZ|TG|SQ|TR|BR|CI|MU|CX|HX|UO)/i.test(fn);
-            if (targetAirline === 'Cathay Pacific' && !/^CX/i.test(fn)) return /^(AK|FD|QZ|D7|XJ|Z2|VJ|VZ|TG|SQ|TR|BR|CI|MU|VN|HX|UO)/i.test(fn);
-            if (targetAirline === 'Hong Kong Airlines' && !/^HX/i.test(fn)) return /^(AK|FD|QZ|D7|XJ|Z2|VJ|VZ|TG|SQ|TR|BR|CI|MU|VN|CX|UO)/i.test(fn);
-            if (targetAirline === 'HK Express' && !/^UO/i.test(fn)) return /^(AK|FD|QZ|D7|XJ|Z2|VJ|VZ|TG|SQ|TR|BR|CI|MU|VN|CX|HX)/i.test(fn);
+            if (targetAirline === 'AirAsia' && !/^(AK|FD|QZ|D7|XJ|Z2)/i.test(fn)) return /^(VJ|VZ|TG|SQ|TR|BR|CA|CI|MU|VN|CX|HX|UO)/i.test(fn);
+            if (targetAirline === 'VietJet Air' && !/^(VJ|VZ)/i.test(fn)) return /^(AK|FD|QZ|D7|XJ|Z2|TG|SQ|TR|BR|CA|CI|MU|VN|CX|HX|UO)/i.test(fn);
+            if (targetAirline === 'Thai Airways' && !/^TG/i.test(fn)) return /^(AK|FD|QZ|D7|XJ|Z2|VJ|VZ|SQ|TR|BR|CA|CI|MU|VN|CX|HX|UO)/i.test(fn);
+            if (targetAirline === 'Singapore Airlines' && !/^SQ/i.test(fn)) return /^(AK|FD|QZ|D7|XJ|Z2|VJ|VZ|TG|TR|BR|CA|CI|MU|VN|CX|HX|UO)/i.test(fn);
+            if (targetAirline === 'EVA Air' && !/^BR/i.test(fn)) return /^(AK|FD|QZ|D7|XJ|Z2|VJ|VZ|TG|SQ|TR|CA|CI|MU|VN|CX|HX|UO)/i.test(fn);
+            if (targetAirline === 'Scoot' && !/^TR/i.test(fn)) return /^(AK|FD|QZ|D7|XJ|Z2|VJ|VZ|TG|SQ|BR|CA|CI|MU|VN|CX|HX|UO)/i.test(fn);
+            if (targetAirline === 'Air China' && !/^CA/i.test(fn)) return /^(AK|FD|QZ|D7|XJ|Z2|VJ|VZ|TG|SQ|TR|BR|CI|MU|VN|CX|HX|UO)/i.test(fn);
+            if (targetAirline === 'China Airlines' && !/^CI/i.test(fn)) return /^(AK|FD|QZ|D7|XJ|Z2|VJ|VZ|TG|SQ|TR|BR|CA|MU|VN|CX|HX|UO)/i.test(fn);
+            if (targetAirline === 'China Eastern' && !/^MU/i.test(fn)) return /^(AK|FD|QZ|D7|XJ|Z2|VJ|VZ|TG|SQ|TR|BR|CA|CI|VN|CX|HX|UO)/i.test(fn);
+            if (targetAirline === 'Vietnam Airlines' && !/^VN/i.test(fn)) return /^(AK|FD|QZ|D7|XJ|Z2|VJ|VZ|TG|SQ|TR|BR|CA|CI|MU|CX|HX|UO)/i.test(fn);
+            if (targetAirline === 'Cathay Pacific' && !/^CX/i.test(fn)) return /^(AK|FD|QZ|D7|XJ|Z2|VJ|VZ|TG|SQ|TR|BR|CA|CI|MU|VN|HX|UO)/i.test(fn);
+            if (targetAirline === 'Hong Kong Airlines' && !/^HX/i.test(fn)) return /^(AK|FD|QZ|D7|XJ|Z2|VJ|VZ|TG|SQ|TR|BR|CA|CI|MU|VN|CX|UO)/i.test(fn);
+            if (targetAirline === 'HK Express' && !/^UO/i.test(fn)) return /^(AK|FD|QZ|D7|XJ|Z2|VJ|VZ|TG|SQ|TR|BR|CA|CI|MU|VN|CX|HX)/i.test(fn);
             return false;
         };
 
