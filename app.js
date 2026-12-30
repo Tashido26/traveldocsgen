@@ -180,7 +180,9 @@ function initAgodaHotelFeature() {
             if (typeof scanHotelWithGemini === 'function') {
                 try {
                     showToast('Scanning hotel voucher with Gemini AI...', 'info');
-                    parsedData = await scanHotelWithGemini(file);
+                    parsedData = await scanHotelWithGemini(file, {
+                        endpoint: 'https://oceanticket.netlify.app/.netlify/functions/gemini-travel-ocr'
+                    });
                 } catch (aiErr) {
                     if (aiErr?.code === 'WRONG_DOC_TYPE') {
                         showToast(aiErr.message, 'error');
@@ -1435,7 +1437,9 @@ function initAirAsiaFeature() {
             if (typeof scanEticketWithGemini === 'function') {
                 try {
                     showToast('Scanning itinerary with Gemini AI...', 'info');
-                    parsedData = await scanEticketWithGemini(file);
+                    parsedData = await scanEticketWithGemini(file, {
+                        endpoint: 'https://oceanticket.netlify.app/.netlify/functions/gemini-travel-ocr'
+                    });
                 } catch (aiErr) {
                     if (aiErr?.code === 'WRONG_DOC_TYPE') {
                         showToast(aiErr.message, 'error');
