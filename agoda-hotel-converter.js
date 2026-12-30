@@ -1,3 +1,4 @@
+import { loadDocumentLibraries } from './document-libraries.js';
 /**
  * Agoda Hotel Booking Confirmation Generator
  * Generates official Agoda Booking Confirmations (Guangzhou, Singapore, etc.).
@@ -793,6 +794,7 @@ export function renderAgodaHotelHtml(data = {}) {
  * Generate native jsPDF vector document matching original coordinates
  */
 export async function generateAgodaPdfDoc(data) {
+    await loadDocumentLibraries('pdf');
     if (!window.jspdf || !window.jspdf.jsPDF) {
         throw new Error('jsPDF library is not loaded');
     }
@@ -1331,6 +1333,7 @@ export async function downloadAgodaPdf(data) {
     isAgodaPdfDownloading = true;
 
     try {
+        await loadDocumentLibraries('pdf', 'canvas');
         const clientName = (data.clientName || 'Guest').trim();
         const safeName = clientName.replace(/[^a-zA-Z0-9]/g, '_');
         const safeId = (data.bookingId || 'Agoda').replace(/[^a-zA-Z0-9]/g, '_');
@@ -1410,6 +1413,7 @@ export async function downloadAgodaPdf(data) {
  * Renders the official PDF directly to canvas via PDF.js to guarantee 100% identical dimensions, layout, and quality as the PDF.
  */
 export async function downloadAgodaImage(data) {
+    await loadDocumentLibraries('pdf', 'canvas', 'reader');
     const clientName = (data.clientName || 'Guest').trim();
     const safeName = clientName.replace(/[^a-zA-Z0-9]/g, '_');
     const safeId = (data.bookingId || 'Agoda').replace(/[^a-zA-Z0-9]/g, '_');
@@ -1589,12 +1593,6 @@ function detectHotelDestination(text = '', propertyName = '', propertyAddress = 
     if (combined.includes('chiang mai') || combined.includes('duangtawan') || combined.includes('cnx') || combined.includes('loi kroh')) {
         return 'Chiang Mai';
     }
-    if (combined.includes('vientiane') || combined.includes('laos') || combined.includes('khouvieng') || combined.includes('patuxai')) {
-        return 'Vientiane';
-    }
-    if (combined.includes('kunming') || combined.includes('nanping') || combined.includes('qingnian road') || combined.includes('yunnan')) {
-        return 'Kunming';
-    }
     if (combined.includes('hanoi') || combined.includes('ha noi') || combined.includes('alley garden') || combined.includes('nhà chung') || combined.includes('nha chung') || combined.includes('hoàn kiếm') || combined.includes('hoan kiem')) {
         return 'Hanoi';
     }
@@ -1603,6 +1601,12 @@ function detectHotelDestination(text = '', propertyName = '', propertyAddress = 
     }
     if (combined.includes('ho chi minh') || combined.includes('hochíminh') || combined.includes('saigon') || combined.includes('sài gòn') || combined.includes('golden lunar') || combined.includes('phạm ngũ lão') || combined.includes('pham ngu lao')) {
         return 'Ho Chi Minh';
+    }
+    if (combined.includes('vientiane') || combined.includes('laos') || combined.includes('khouvieng') || combined.includes('patuxai')) {
+        return 'Vientiane';
+    }
+    if (combined.includes('kunming') || combined.includes('nanping') || combined.includes('qingnian road') || combined.includes('yunnan')) {
+        return 'Kunming';
     }
     if (combined.includes('beijing') || combined.includes('jinyu hutong') || combined.includes('wangfujing')) {
         return 'Beijing';
@@ -1871,6 +1875,7 @@ export function parseHotelConfirmationText(text) {
  * Extract text and parse Agoda / Trip.com hotel confirmation voucher PDF file
  */
 export async function parseHotelConfirmationPdf(file) {
+    await loadDocumentLibraries('reader');
     if (!window.pdfjsLib) {
         throw new Error('PDF.js library is not loaded. Please check your internet connection.');
     }
@@ -1925,7 +1930,7 @@ export function detectWrongDocTypeForHotel(rawText) {
         /\bBaggage\s+allowance\b/i,
         /\bE-?itinerary\b/i,
         /\bBoarding\s+(?:Pass|Time)\b/i,
-        /\b(?:AK|FD|QZ|D7|XJ|Z2|VJ|VZ|TG|SQ|TR|BR|CA|CI|MU|VN|CX|HX|UO|8M|UB)\s*\d{2,4}\b/i,
+        /\b(?:AK|FD|QZ|D7|XJ|Z2|VJ|VZ|TG|SQ|TR|BR|CA|CI|CZ|MU|VN|CX|HX|UO|8M|UB)\s*\d{2,4}\b/i,
         /\bInternational\s+Airport\b/i,
         /\bTicket\s+number\b/i,
     ].filter(rx => rx.test(text)).length;
@@ -1966,9 +1971,9 @@ function readHotelFileAsBase64(file) {
 
 /**
  * Scan an uploaded Hotel Confirmation PDF or Image using Gemini AI multimodal OCR.
- * Calls Ocean Ticket's hosted Gemini OCR endpoint (CORS-enabled for traveldocsgen.netlify.app).
+ * Returns normalized hotel data matching parseHotelConfirmationPdf() shape.
  */
-export async function scanHotelWithGemini(file, { endpoint = 'https://oceanticket.netlify.app/.netlify/functions/gemini-travel-ocr', authToken = '' } = {}) {
+export async function scanHotelWithGemini(file, { endpoint = '/.netlify/functions/gemini-travel-ocr', authToken = '' } = {}) {
     if (!file) throw new Error('No file provided');
     const fileBase64 = await readHotelFileAsBase64(file);
     const mimeType = file.type || (file.name.toLowerCase().endsWith('.pdf') ? 'application/pdf' : 'image/jpeg');
